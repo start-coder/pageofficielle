@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⭐ Catalogue d'Accès Ultime | Choisissez votre Pack</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        /* --- STYLES DE BASE : NOIR CHARBON ET ROUGE VIF --- */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;700;900&display=swap');
+        
+        :root {
+            --color-primary: #090909; 
+            --color-secondary: #e60000; /* Rouge Vif (Action) */
+            --color-text: #ffffff;
+            --color-subtle: #999999;
+            --color-bg-light: #181818; 
+            --color-whatsapp: #25d366; /* Vert WhatsApp */
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-primary);
+            color: var(--color-text);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        h1, h2, h3 {
+            text-align: center;
+            color: var(--color-text);
+            font-weight: 900;
+        }
+
+        h1 {
+            font-size: 3em;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            color: var(--color-secondary);
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        /* --- BOUTON DE CONTACT SPÉCIAL (TOP) --- */
+        .special-contact-cta {
+            background-color: var(--color-secondary);
+            padding: 15px 0;
+            text-align: center;
+            border-bottom: 5px solid var(--color-text);
+        }
+
+        .whatsapp-top-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: var(--color-whatsapp);
+            color: var(--color-primary);
+            font-size: 1.3em;
+            font-weight: 900;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .whatsapp-top-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.8);
+        }
+
+        /* --- GRILLE DES OFFRES --- */
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .offer-card {
+            background-color: var(--color-bg-light);
+            border: 2px solid var(--color-secondary);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(230, 0, 0, 0.5);
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 200px; 
+            object-fit: cover;
+            border-bottom: 1px solid #333333;
+        }
+
+        .card-content {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .card-content h3 {
+            font-size: 1.8em;
+            margin-top: 0;
+            margin-bottom: 5px;
+            color: var(--color-secondary);
+        }
+        
+        .price-display {
+            font-size: 2.5em;
+            font-weight: 900;
+            color: var(--color-text);
+            margin-bottom: 20px;
+        }
+        
+        /* --- BOUTONS D'ACTION (LIGNE) --- */
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .btn {
+            display: block;
+            padding: 15px 10px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 5px;
+            transition: all 0.2s;
+            text-transform: uppercase;
+        }
+
+        /* Bouton 1: Voir Tunnel */
+        .btn-tunnel {
+            background-color: var(--color-text);
+            color: var(--color-primary);
+            border: 2px solid var(--color-text);
+        }
+        .btn-tunnel:hover {
+            background-color: var(--color-subtle);
+            color: var(--color-text);
+        }
+
+        /* Bouton 2: Paiement */
+        .btn-payment {
+            background-color: var(--color-secondary);
+            color: var(--color-text);
+            border: 2px solid var(--color-secondary);
+        }
+        .btn-payment:hover {
+            background-color: var(--color-primary);
+            color: var(--color-secondary);
+            border-color: var(--color-secondary);
+        }
+
+        /* Bouton 3: WhatsApp */
+        .btn-whatsapp {
+            background-color: var(--color-whatsapp);
+            color: var(--color-primary);
+            font-weight: 900;
+            border: 2px solid var(--color-whatsapp);
+        }
+        .btn-whatsapp:hover {
+            background-color: var(--color-primary);
+            color: var(--color-whatsapp);
+            border-color: var(--color-whatsapp);
+        }
+
+        /* --- WARNING 18+ --- */
+        .adult-warning {
+            text-align: center;
+            color: var(--color-secondary);
+            font-weight: 900;
+            padding: 20px 0;
+            margin-top: 40px;
+            border-top: 2px solid var(--color-secondary);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--color-primary);
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9em;
+            color: #555555;
+            border-top: 1px solid #333333;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5em; }
+            h2 { font-size: 1.3em; }
+            .offers-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="special-contact-cta">
+        <a href="https://wa.me/22993534357?text=Bonjour%2C%20je%20veux%20prendre%20un%20de%20vos%20packs%20." class="whatsapp-top-button">
+            <i class="fab fa-whatsapp"></i> NOUS CONTACTER VIA WHATSAPP
+        </a>
+    </div>
+
+    <section class="hero-section">
+        <div class="container">
+            <h1>CATALOGUE D'ACCÈS EXCLUSIFS</h1>
+            <h2>Choisissez le pack qui va révolutionner votre divertissement pendant 12 mois !</h2>
+            
+            <div class="offers-grid">
+                
+                <div class="offer-card">
+                    <div class="card-image">
+                        <img src="netflix.png" alt="Pack Netflix Prime">
+                    </div>
+                    <div class="card-content">
+                        <h3>PACK STREAMING VOD</h3>
+                        <p class="price-display">4.500 FCFA</p>
+                        <p style="color: var(--color-subtle);">Accès complet à Netflix et Prime Video. Films & Séries illimités.</p>
+                        
+                        <div class="button-group">
+                            <a href="https://start-coder.github.io/monpacknetflix/" class="btn btn-tunnel">
+                                <i class="fas fa-eye"></i> Voir le Produit
+                            </a>
+                            <a href="https://www.pay.moneyfusion.net/pack-ultime-netflix-prime-video_1758968253087/" class="btn btn-payment">
+                                <i class="fas fa-credit-card"></i> Payer 4.500 FCFA
+                            </a>
+                            <a href="https://wa.me/22993534357?text=Bonjour%2C%20je%20veux%20commander%20le%20PACK%20STREAMING%20VOD%20(Netflix%20%2B%20Prime)%20%C3%A0%204.500%20FCFA." class="btn btn-whatsapp">
+                                <i class="fab fa-whatsapp"></i> Commander via WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="offer-card">
+                    <div class="card-image">
+                         <img src="canal.png" alt="Pack Canal IPTV">
+                    </div>
+                    <div class="card-content">
+                        <h3>PACK TV & SPORT EN DIRECT</h3>
+                        <p class="price-display">4.000 FCFA</p>
+                        <p style="color: var(--color-subtle);">Canal+, BeIn Sport et +5000 chaînes mondiales en Full HD.</p>
+                        
+                        <div class="button-group">
+                            <a href="https://start-coder.github.io/monpackcanalplus/" class="btn btn-tunnel">
+                                <i class="fas fa-eye"></i> Voir le Produit
+                            </a>
+                            <a href="https://www.pay.moneyfusion.net/pack-iptv-canal_1758968038151/" class="btn btn-payment">
+                                <i class="fas fa-credit-card"></i> Payer 4.000 FCFA
+                            </a>
+                            <a href="https://wa.me/22993534357?text=Bonjour%2C%20je%20veux%20commander%20le%20PACK%20TV%20%26%20SPORT%20EN%20DIRECT%20(Canal%2B%20%2B%20IPTV)%20%C3%A0%204.000%20FCFA." class="btn btn-whatsapp">
+                                <i class="fab fa-whatsapp"></i> Commander via WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="offer-card">
+                    <div class="card-image">
+                         <img src="pack_ultime_hero.jpg" alt="Pack Global Ultime">
+                    </div>
+                    <div class="card-content">
+                        <h3>PACK ULTIME GLOBAL 1 AN</h3>
+                        <p class="price-display">7.000 FCFA</p>
+                        <p style="color: var(--color-subtle);">Accès Total : Streaming (Netflix/Prime) + TV Mondiale (IPTV/Canal+).</p>
+                        
+                        <div class="button-group">
+                            <a href="https://start-coder.github.io/monpackultime/" class="btn btn-tunnel">
+                                <i class="fas fa-eye"></i> Voir le Produit
+                            </a>
+                            <a href="https://www.pay.moneyfusion.net/pack-ultime-netflix-canal-adulte_1758734286679/" class="btn btn-payment">
+                                <i class="fas fa-credit-card"></i> Payer 7.000 FCFA
+                            </a>
+                            <a href="https://wa.me/22993534357?text=Bonjour%2C%20je%20veux%20commander%20le%20PACK%20ULTIME%20GLOBAL%201%20AN%20%C3%A0%207.000%20FCFA." class="btn btn-whatsapp">
+                                <i class="fab fa-whatsapp"></i> Commander via WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="offer-card">
+                    <div class="card-image">
+                         <img src="amour.jpg" alt="Pack Contenu Privé 18+">
+                    </div>
+                    <div class="card-content">
+                        <h3>PACK ACCÈS PRIVÉ 🔞</h3>
+                        <p class="price-display">3.500 FCFA</p>
+                        <p style="color: var(--color-subtle);">Contenu Adulte, Films Rares, Vidéos & Jeux Exclusifs. Anonymat garanti.</p>
+                        
+                        <div class="button-group">
+                            <a href="https://start-coder.github.io/monpackadulte/" class="btn btn-tunnel">
+                                <i class="fas fa-eye"></i> Voir le Produit
+                            </a>
+                            <a href="https://www.pay.moneyfusion.net/pack-adulte_1758919730658/" class="btn btn-payment">
+                                <i class="fas fa-credit-card"></i> Payer 3.500 FCFA
+                            </a>
+                            <a href="https://wa.me/22993534357?text=Bonjour%2C%20je%20veux%20commander%20le%20PACK%20ACC%C3%88S%20PRIV%C3%89%20%C3%A0%203.500%20FCFA." class="btn btn-whatsapp">
+                                <i class="fab fa-whatsapp"></i> Commander via WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+           
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 OhNo. Tous droits réservés. Support technique disponible 7j/7.</p>
+    </footer>
+    
+</body>
+</html>
